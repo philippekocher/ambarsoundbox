@@ -90,7 +90,7 @@ export class Model {
 
 
   handleMessage(msg) {
-//        console.log('model: handle msg', msg)
+//          console.log('model: handle msg', msg)
     switch(msg.action) {
       case 'getId':
         msg.callback(this.getFreeModuleId())

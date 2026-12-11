@@ -5,6 +5,7 @@ import { buttonControl } from "../html-elements/buttonControl.js"
 import { knobControl } from "../html-elements/knobControl.js"
 import { numberControl } from "../html-elements/numberControl.js"
 import { textControl } from "../html-elements/textControl.js"
+import { TextEditorControl } from "../html-elements/textEditorControl.js"
 import { fileButton } from "../html-elements/fileSelectControl.js"
 import { playbackControl } from "../html-elements/playbackControl.js"
 import { touchpadControl } from "../html-elements/touchpadControl.js"
@@ -174,7 +175,7 @@ export class Module extends ModuleBase {
           const control = this.createControl(key, specifications, controlsDisabled)
           control.setAttribute('colour', '#fff')
           this.controllerContainerDIV.appendChild(control)
-          specifications.init?.(this, key,  control)
+          specifications.init?.(this, key, control)
         }
       }
     }    
@@ -208,6 +209,7 @@ export class Module extends ModuleBase {
     
   createControlIn(tag, specifications, cat) {
     let controlDIV = this.createControl(tag, specifications)
+    specifications.init?.(this, tag, controlDIV)
 
     if(controlDIV) {
       this.controllerContainerDIV.appendChild(controlDIV)
@@ -273,6 +275,9 @@ export class Module extends ModuleBase {
         break
       case 'text': 
         controlDIV = this.createTextControl(tag, specifications)
+        break
+      case 'texteditor': 
+        controlDIV = this.createTextEditorControl(tag, specifications)
         break
       case 'knob': 
         controlDIV = this.createKnob(tag, specifications)
@@ -374,6 +379,27 @@ export class Module extends ModuleBase {
   
   createTextControl(tag, specifications) {
     const controlDIV = make('text-control')
+    controlDIV.setAttribute('tag', tag)
+
+    // default properties
+    for(let [key, val] of Object.entries(specifications)) {
+      controlDIV.setAttribute(key, L.replace(val))
+    }
+    
+    // stored value
+    if(this.parameters[tag] != undefined) {
+      controlDIV.setAttribute('value', this.parameters[tag])  
+    }
+        
+    controlDIV.oninput = e => {
+      this.setParameter( { [tag]: e.target.value }, true )    
+    }
+    
+    return controlDIV
+  }
+  
+  createTextEditorControl(tag, specifications) {
+    const controlDIV = make('texteditor-control')
     controlDIV.setAttribute('tag', tag)
 
     // default properties

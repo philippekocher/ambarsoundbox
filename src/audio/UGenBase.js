@@ -71,9 +71,12 @@ export class UGenBase {
     	}
     	if(tag in this.parameters) {
     	  this.parameters[tag] = value
+    	  this.updateParameters()
     	}
   	}
   }
+  
+  updateParameters() {}
   
   pollValues() {
     let data = {}

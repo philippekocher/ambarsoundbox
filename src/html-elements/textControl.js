@@ -14,7 +14,6 @@ export class textControl extends HTMLElement {
   }
 
   connectedCallback() {
-//     console.log("File button added to page.")
     this.render()
     
     // attach events

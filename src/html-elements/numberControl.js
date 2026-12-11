@@ -13,8 +13,6 @@ export class numberControl extends HTMLElement {
 
     this.colour = '#000'
 
-    // bindings
-//     this.onPointerDown = this.onPointerDown.bind(this)
     this.onChange = this.onChange.bind(this)
     this.onInput = this.onInput.bind(this)
   }
@@ -34,11 +32,13 @@ export class numberControl extends HTMLElement {
 //     console.log(`Attribute ${name} has changed.`)
 		switch(name) {
 			case "value":
-			  this.value = parseFloat(newValue)
-        if(this.shadow) 
-          this.shadow.querySelector("#textbox").value = this.value.toFixed(this.precision) + this.uom
-  	    const event = new InputEvent("input")
-    	  this.dispatchEvent(event)
+			  const temp = parseFloat(parseFloat(newValue).toFixed(this.precision))
+			  if(this.value != temp) {
+			    this.value = temp
+          if(this.shadow) 
+            this.shadow.querySelector("#textbox").value = this.value + this.uom
+          this.dispatchEvent(new InputEvent('change'))
+        }
 			  break
 
 			case "min":
@@ -81,8 +81,6 @@ export class numberControl extends HTMLElement {
       #textbox {
 	      height: 20px;
 				border-radius: 4px;
-				font-size: 10px;
-				font-weight: 700;
         color: var(--text-color);
         background-color: #fffb;
         outline: none;
