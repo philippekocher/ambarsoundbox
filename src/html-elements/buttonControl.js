@@ -14,7 +14,6 @@ export class buttonControl extends HTMLElement {
   }
 
   connectedCallback() {
-//     console.log("File button added to page.")
     this.render()
     
     // attach events
@@ -48,7 +47,7 @@ export class buttonControl extends HTMLElement {
   render() {
     this.shadow = this.attachShadow({ mode: 'open' })
     this.text = Array.isArray(this.text) ? this.text : [this.text, this.text]
-    const shape = this.shape == 'square' ? 'height: 55px; margin-bottom: 10px;' : 'min-height: 1em;'
+//     const shape = this.shape == 'square' ? 'height: 55px; margin-bottom: 10px;' : 'min-height: 1em;'
     const classList = this.value == 1 ? 'selected' : ''
     this.shadow.innerHTML = `<style>
 			:host {
@@ -60,18 +59,18 @@ export class buttonControl extends HTMLElement {
         pointer-events: none
       }
       #btn {
-        display: block;
         cursor: pointer;
-        width: 80%;
-        height: 80%;
-        margin: auto;
+        height: calc(100% - 8px);
+        width: calc(100% - 21px);
+        min-height: 30px;
+        margin-inline: auto;
         padding: 4.5px 5px 3.5px 5px;
         color: #000;
         background-color: #fffb;
         border: 1px solid #0003;
-        border-radius: 20px;
+        border-radius: 10px;
         font-size: 12px;
-        ${shape}
+        align-content: center;
       }
       #btn.selected {
         background-color: #fff;

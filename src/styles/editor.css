@@ -170,11 +170,10 @@ editor + modules
 }
 
 .controller_container {
-  margin: 0 4px;
   min-height: 8px;
   display: flex;
   justify-content: center;
-  align-items: center;
+/*   align-items: center; */
 }
 
 .controller_container.vertical {
@@ -184,7 +183,7 @@ editor + modules
 }
 
 .editor.build .controller_container > * {
-  margin: 8px 0 8px 0;
+  margin: 8px 0 6px 0;
   width: 80px;
   text-align: center;
 }

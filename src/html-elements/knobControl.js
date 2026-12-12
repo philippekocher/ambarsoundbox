@@ -42,7 +42,7 @@ export class knobControl extends HTMLElement {
       this.shadow.innerHTML = `
           <style>
               :host {
-                   display: inline-flex;
+                   ddisplay: inline-flex;
                    width: ${this.knobSize * 2.8}px;
                    --knob-stroke-color: #000;
                    --text-color: #000;
@@ -57,8 +57,9 @@ export class knobControl extends HTMLElement {
               }
               #container {
                 position: relative;
+                display: flex;
+                flex-direction: column;
                 width: 100%;
-                height: ${this.knobSize + 48}px;
                 text-align: center;
               }
               svg {

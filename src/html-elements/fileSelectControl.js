@@ -42,7 +42,7 @@ export class fileButton extends HTMLElement {
         padding: 4.5px 6px 3.5px 6px;
         background-color: #fffb;
         border: 1px solid #0003;
-        border-radius: 99px;
+        border-radius: 10px;
         font-size: 12px;
       }
       #filename {

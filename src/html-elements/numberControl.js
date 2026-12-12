@@ -65,7 +65,6 @@ export class numberControl extends HTMLElement {
   
   render() {
     this.shadow = this.attachShadow({ mode: "open" })
-    const size = this.getBoundingClientRect().width
     const value = this.value.toFixed(this.precision)
     const disabled = this.disabled ? 'disabled' : ''
     this.uom = this.uom == undefined ? '' : ' '+this.uom
@@ -80,14 +79,13 @@ export class numberControl extends HTMLElement {
       }
       #textbox {
 	      height: 20px;
+	      width: calc(100% - 21px);
 				border-radius: 4px;
         color: var(--text-color);
         background-color: #fffb;
         outline: none;
         border: 1px solid #fff0;
 				padding-left: 5px;
-        max-width: ${size - 21}px;
-        margin: 0 auto 0 auto;
 			}
       #textbox:focus {
         outline: none;
